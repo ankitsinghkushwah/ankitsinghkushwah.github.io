@@ -1,5 +1,5 @@
 // globals
-var DEFAULT_TAB = 'personal_projects';
+var DEFAULT_TAB = 'about';
 var CurrentTab = null;      // name of the tab being shown (or loaded)
 var LoadId = 0;             // increases with every load, so that outdated ones can be ignored
 var IsSwitchingTab = false; // true while the slide animation is running
@@ -27,6 +27,13 @@ $(document).ready(function() {
         MenuClick(this);
     });
     
+    // links inside a page to another tab, such as href="#shipped_games"
+    $('#content').on('click', 'a[href^="#"]', function(event) {
+        if(event.ctrlKey || event.metaKey || event.shiftKey) return; // opening in a new browser tab
+        event.preventDefault();
+        MenuClick($('#menu-' + this.getAttribute('href').slice(1))[0]);
+    });
+
     $('#overlay_close').click(function() {
        CloseOverlay(); 
     });
