@@ -144,7 +144,8 @@ body {
 /*         CONTENT        */
 /**************************/
 #content {
-    width: 810px; /* for slide effect */
+    position: relative; /* for slide effect */
+    width: 810px;
     font-size: 14px;
     margin-top: 30px;
     margin-left: 30px;
@@ -420,5 +421,173 @@ img.img_resume {
     background-color: rgba(255, 0, 0, 1);
 }
 
+/**************************/
+/*     SMALL SCREENS      */
+/**************************/
+/* "!important" is used where the content pages set inline styles */
 
+/* tablets and phones: anything narrower than the 900px page */
+@media (max-width: 930px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        overscroll-behavior-x: none; /* swipes change tabs instead */
+    }
 
+    body {
+        margin: 0;
+        overflow-x: hidden; /* content slides past the edge when changing tabs */
+    }
+
+    #page {
+        width: auto;
+        padding: 0 16px 50px;
+    }
+
+    #header {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        align-items: center;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 14px 0 10px;
+    }
+
+    #title {
+        font-size: clamp(14px, 4.4vw, 21px);
+        white-space: nowrap;
+    }
+
+    #cursor {
+        height: 1em;
+        margin: 0 0 0 6px;
+        padding-left: 8px;
+    }
+
+    #subtitle {
+        grid-row: 2;
+        grid-column: 1 / span 2;
+        font-size: 14px;
+    }
+
+    #header #social_media {
+        grid-row: 1 / span 2;
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        gap: 6px;
+        margin: 0;
+    }
+
+    #header .social_ico {
+        display: block;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+    }
+
+    /* the menu becomes a strip that scrolls sideways and stays on top */
+    #menu {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        margin: 0 -16px;
+        background-color: #f0f0f0;
+        border-bottom: 1px solid #d2d2d2;
+    }
+
+    #menu ul {
+        display: flex;
+        position: relative;
+        overflow-x: auto;
+        padding: 0 8px;
+        scrollbar-width: none;
+    }
+
+    #menu ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    #menu li {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 14px 8px 11px;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+    }
+
+    #menu .active {
+        border-bottom-color: #0a6e92;
+    }
+
+    #active-border {
+        display: none;
+    }
+
+    #content {
+        width: auto;
+        margin: 20px 0 0;
+        font-size: 16px;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+
+    #content img,
+    #content iframe {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #content iframe[src*="youtube.com/embed"],
+    #main-demo-iframe {
+        width: 640px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-container {
+        width: auto;
+        max-width: 640px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .video-thumbnail {
+        display: block;
+    }
+
+    .demo-thumbnails {
+        overscroll-behavior-x: contain;
+    }
+
+    .project-images {
+        align-items: flex-start;
+    }
+}
+
+/* phones can't show a PDF inside a page, so only the download link is left */
+@media (max-width: 930px) and (pointer: coarse) {
+    .resume-intro,
+    .resume-preview {
+        display: none;
+    }
+}
+
+/* phones */
+@media (max-width: 600px) {
+    .stack-on-phone {
+        flex-direction: column;
+        gap: 20px !important;
+        margin-bottom: 20px;
+    }
+
+    .project-images img {
+        flex: 1 1 0;
+        width: auto !important;
+        min-width: 0;
+    }
+
+    #content ul {
+        margin-left: 20px;
+    }
+}
